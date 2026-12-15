@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xteink-page-sync"
+version = "2.3.6"
+description = "Dida365 and weather multi-channel synchronization for Xteink X3"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "Flask>=3.0,<4",
+  "google-cloud-firestore>=2.19,<3",
+  "google-cloud-tasks>=2.19,<3",
+  "gunicorn>=22,<24",
+  "Pillow>=10,<13",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.package-data]
+todo_sync = ["weather_assets/*.png"]
